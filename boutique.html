@@ -1,158 +1,83 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Les créations numériques des Pages au Soleil pour lire, ralentir et imaginer un coin lecture chaleureux : ebook, carnet de lecture et marque-pages imprimables.">
+  <meta name="description" content="La boutique Les Pages au Soleil : ebooks, carnet de lecture et papeterie numérique à télécharger pour lire et ralentir.">
   <link rel="canonical" href="https://lespagesausoleil.fr/boutique.html">
-  <title>La Boutique — Les Pages au Soleil</title>
+  <title>La boutique — Les Pages au Soleil</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="style.css?v=202608260940" rel="stylesheet">
-  <style>
-    .boutique-editorial{background:var(--paper)}
-    .boutique-hero{padding:86px 7vw 78px;background:linear-gradient(135deg,var(--cream),#fffdf9);border-bottom:1px solid var(--line)}
-    .boutique-hero-inner{max-width:930px;margin:0 auto;text-align:center}
-    .boutique-hero h1{font-size:clamp(3.8rem,8vw,7rem);line-height:.96;margin:16px 0 24px}
-    .boutique-hero-lead{max-width:720px;margin:0 auto;color:var(--muted);font-size:clamp(1.05rem,2vw,1.25rem);line-height:1.75}
-    .boutique-hero-note{display:inline-flex;align-items:center;gap:8px;margin:28px 0 0;padding:9px 15px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.62);color:var(--brown);font-size:.82rem;font-weight:600}
-    .boutique-creations{padding:82px 6vw 88px}
-    .boutique-heading{max-width:700px;margin:0 auto 42px;text-align:center}
-    .boutique-heading h2{font-size:clamp(2.4rem,5vw,4.2rem);margin:10px 0 14px}
-    .boutique-heading>p:not(.kicker){color:var(--muted);line-height:1.7}
-    .boutique-products{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-    .boutique-product{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff;transition:transform .25s ease,box-shadow .25s ease}
-    .boutique-product:hover{transform:translateY(-4px);box-shadow:0 20px 48px rgba(73,51,35,.09)}
-    .boutique-product-image{display:grid;place-items:center;aspect-ratio:1/1;background:#f6efe7;overflow:hidden}
-    .boutique-product-image img{width:100%;height:100%;object-fit:contain;display:block}
-    .boutique-product-copy{display:flex;flex:1;flex-direction:column;padding:25px}
-    .boutique-product-type{margin:0 0 8px;color:var(--brown);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
-    .boutique-product h3{font-size:1.65rem;line-height:1.15;margin:0 0 12px}
-    .boutique-product-description{color:var(--muted);line-height:1.65;margin:0 0 22px}
-    .boutique-product-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
-    .boutique-product-price{font-weight:600;color:var(--deep);white-space:nowrap}
-    .boutique-product-link{color:var(--brown);font-weight:600}
-    .boutique-digital-note{max-width:900px;margin:34px auto 0;padding:19px 24px;border-radius:16px;background:var(--cream);color:var(--muted);font-size:.92rem;line-height:1.65;text-align:center}
-    .boutique-digital-note strong{color:var(--deep)}
-    .boutique-journal{margin:0 6vw 88px;padding:58px;display:grid;grid-template-columns:.8fr 1.2fr;gap:7vw;align-items:center;border-radius:28px;background:var(--brown);color:#fff}
-    .boutique-journal .kicker{color:#f1d9bd}
-    .boutique-journal h2{font-size:clamp(2.2rem,4vw,3.8rem);margin:10px 0 0}
-    .boutique-journal-copy p{color:rgba(255,255,255,.82);line-height:1.75;margin:0 0 22px}
-    .boutique-journal-links{display:flex;flex-wrap:wrap;gap:18px}
-    .boutique-journal-links a{color:#fff;font-weight:600;border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:3px}
-    .boutique-coming{margin:0 6vw 90px;padding:56px 6vw;text-align:center;border:1px solid var(--line);border-radius:28px;background:#fff}
-    .boutique-coming-mark{display:inline-grid;place-items:center;width:52px;height:52px;margin-bottom:14px;border-radius:50%;background:var(--cream);font-size:1.4rem}
-    .boutique-coming h2{font-size:clamp(2.2rem,4vw,3.6rem);margin:8px 0 14px}
-    .boutique-coming p{max-width:680px;margin:0 auto;color:var(--muted);line-height:1.75}
-    @media(max-width:900px){.boutique-products{grid-template-columns:repeat(2,minmax(0,1fr))}.boutique-product:first-child{grid-column:1/-1;max-width:540px;width:100%;justify-self:center}.boutique-journal{grid-template-columns:1fr;gap:24px}}
-    @media(max-width:620px){.boutique-hero{padding:60px 6vw}.boutique-creations{padding:62px 5vw 68px}.boutique-products{grid-template-columns:1fr}.boutique-product:first-child{grid-column:auto}.boutique-journal,.boutique-coming{margin-left:5vw;margin-right:5vw;padding:36px 26px}.boutique-product-footer{align-items:flex-start;flex-direction:column}}
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="refonte.css?v=20261202">
 </head>
 <body>
-  <div class="editorial-topbar">
-    <span>☀</span>
-    <p>Des créations pour ralentir, lire et habiter plus doucement.</p>
-    <a href="index.html#newsletter">Newsletter</a>
-  </div>
-  <header class="site-header">
-    <a class="logo logo-image" href="index.html"><img alt="Les Pages au Soleil" src="assets/logo-les-pages-au-soleil.svg"></a>
-    <button aria-label="Ouvrir le menu" aria-expanded="false" class="menu-btn">☰</button>
-    <nav aria-label="Navigation principale" class="main-nav">
-      <a href="index.html">Accueil</a>
-      <a href="articles.html">Articles</a>
-      <a href="index.html#apropos">À propos</a>
-      <a href="contact.html">Contact</a>
-      <button aria-label="Rechercher" class="search-open" type="button">⌕</button>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <div class="lp-announcement"><p>Créations originales · Paiement sécurisé · Téléchargement immédiat</p></div>
+  <header class="lp-header" data-header>
+    <a class="lp-brand" href="index.html" aria-label="Les Pages au Soleil — Accueil"><img src="assets/logo-les-pages-au-soleil.svg" alt="Les Pages au Soleil"></a>
+    <button class="lp-menu-button" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navigation-principale"><span></span><span></span><span></span></button>
+    <nav class="lp-nav" id="navigation-principale" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a><a class="is-active" href="boutique.html">Boutique</a><a href="articles.html">Magazine</a><a href="index.html#univers">Notre univers</a><a href="contact.html">Contact</a>
     </nav>
   </header>
-  <div class="search-overlay" hidden id="search-overlay">
-    <div aria-labelledby="search-title" aria-modal="true" class="search-panel" role="dialog">
-      <button aria-label="Fermer" class="search-close" type="button">×</button>
-      <p class="kicker">Recherche</p>
-      <h2 id="search-title">Rechercher sur Les Pages au Soleil</h2>
-      <input id="site-search" placeholder="Ex. lecture, slow living, coin lecture…" type="search">
-      <div class="search-results" id="search-results"></div>
-    </div>
-  </div>
 
-  <main class="boutique-editorial">
-    <section class="boutique-hero">
-      <div class="boutique-hero-inner">
-        <p class="kicker">La boutique des Pages au Soleil</p>
-        <h1>Des pages pour vivre<br>un peu plus doucement.</h1>
-        <p class="boutique-hero-lead">Une petite collection pensée pour celles et ceux qui aiment lire, ralentir et faire de leur maison un refuge. Ici, chaque création prolonge l’univers éditorial des Pages au Soleil.</p>
-        <p class="boutique-hero-note"><span aria-hidden="true">✦</span> Créations numériques originales</p>
+  <main class="lp-shop-main" id="contenu">
+    <section class="lp-page-hero" aria-labelledby="page-title">
+      <p class="lp-kicker">La petite boutique des Pages au Soleil</p>
+      <h1 id="page-title">Des pages pour vivre<br><em>un peu plus doucement.</em></h1>
+      <p>Une collection de créations numériques originales pour nourrir vos lectures, imaginer votre refuge et garder une trace des moments qui comptent.</p>
+    </section>
+
+    <section class="lp-shop-section" aria-labelledby="creations-title">
+      <div class="lp-section-heading"><div><p class="lp-kicker">Nos créations</p><h2 id="creations-title">À télécharger, imprimer et savourer.</h2></div></div>
+      <div class="lp-product-grid">
+        <article class="lp-product-card">
+          <a class="lp-product-visual" href="ebook.html" aria-label="Découvrir L'Art de ralentir chez soi"><img src="assets/Mockup_Commercial_L_Art_de_Ralentir_chez_Soi.png" alt="Ebook L'Art de ralentir chez soi"><span class="lp-paper-label">Le guide complet</span></a>
+          <div class="lp-product-copy"><p class="lp-product-type">Ebook · 106 pages · 3 bonus</p><h3>L’Art de ralentir chez soi</h3><p>Un guide concret pour rendre son intérieur plus chaleureux, retrouver le plaisir de lire et installer un slow living réaliste.</p><div class="lp-product-footer"><strong>14,90 €</strong><a class="lp-button lp-button-small" href="ebook.html">Découvrir l’ebook</a></div></div>
+        </article>
+        <article class="lp-product-card">
+          <a class="lp-product-visual" href="produit-carnet-de-lecture.html" aria-label="Découvrir le Carnet de lecture"><img src="carnet-de-lecture-les-pages-au-soleil.png" alt="Carnet de lecture imprimable" loading="lazy"><span class="lp-paper-label">Pour garder une trace</span></a>
+          <div class="lp-product-copy"><p class="lp-product-type">Papeterie numérique · 20 pages</p><h3>Le Carnet de lecture</h3><p>Des fiches de lecture, une bibliothèque, des pages de citations et des bilans pour accompagner chaque livre.</p><div class="lp-product-footer"><strong>7,90 €</strong><a class="lp-button lp-button-small" href="produit-carnet-de-lecture.html">Voir le carnet</a></div></div>
+        </article>
+        <article class="lp-product-card">
+          <a class="lp-product-visual" href="produit-marque-pages-imprimables.html" aria-label="Découvrir les marque-pages imprimables"><img src="marque-pages-imprimables-les-pages-au-soleil.png" alt="Collections de marque-pages imprimables" loading="lazy"><span class="lp-paper-label">Le petit plaisir lecture</span></a>
+          <div class="lp-product-copy"><p class="lp-product-type">Papeterie numérique · 3 collections</p><h3>Les Marque-pages</h3><p>Vintage fleuri, coin lecture cocooning ou évasion ensoleillée : choisissez l’univers qui accompagnera vos pages.</p><div class="lp-product-footer"><strong>3,90 €</strong><a class="lp-button lp-button-small" href="produit-marque-pages-imprimables.html">Voir les collections</a></div></div>
+        </article>
       </div>
     </section>
 
-    <section class="boutique-creations" aria-labelledby="creations-title">
-      <div class="boutique-heading">
-        <p class="kicker">Nos créations</p>
-        <h2>Lire, noter, ralentir.</h2>
-        <p>Trois compagnons numériques conçus par Les Pages au Soleil pour cultiver une lecture plus présente et un quotidien plus chaleureux.</p>
-      </div>
-      <div class="boutique-products">
-        <article class="boutique-product shop-card" data-shop-category="création numérique" data-shop-search="ebook art de ralentir chez soi lecture slow living coin lecture intérieur chaleureux pdf numérique">
-          <a class="boutique-product-image" href="ebook.html" aria-label="Découvrir L’Art de ralentir chez soi">
-            <img src="assets/Mockup_Commercial_L_Art_de_Ralentir_chez_Soi.png" alt="L’Art de ralentir chez soi — ebook Les Pages au Soleil">
-          </a>
-          <div class="boutique-product-copy">
-            <p class="boutique-product-type">Guide numérique · PDF</p>
-            <h3>L’Art de ralentir chez soi</h3>
-            <p class="boutique-product-description">106 pages pour créer un intérieur chaleureux, retrouver le plaisir de lire et faire de son quotidien un refuge.</p>
-            <div class="boutique-product-footer"><span class="boutique-product-price compact-product-price">14,90 €</span><a class="boutique-product-link compact-product-button" href="ebook.html">Découvrir le guide →</a></div>
-          </div>
-        </article>
-        <article class="boutique-product shop-card" data-shop-category="création numérique" data-shop-search="carnet de lecture journal fiches citations livres à lire pdf imprimable numérique">
-          <a class="boutique-product-image" href="produit-carnet-de-lecture.html" aria-label="Découvrir le Carnet de lecture">
-            <img src="carnet-de-lecture-les-pages-au-soleil.png" alt="Carnet de lecture — Les Pages au Soleil" loading="lazy">
-          </a>
-          <div class="boutique-product-copy">
-            <p class="boutique-product-type">Papeterie numérique · PDF</p>
-            <h3>Carnet de lecture</h3>
-            <p class="boutique-product-description">20 pages imprimables pour garder la trace de ses lectures, citations, envies et découvertes.</p>
-            <div class="boutique-product-footer"><span class="boutique-product-price compact-product-price">7,90 €</span><a class="boutique-product-link compact-product-button" href="produit-carnet-de-lecture.html">Découvrir le carnet →</a></div>
-          </div>
-        </article>
-        <article class="boutique-product shop-card" data-shop-category="création numérique" data-shop-search="marque-pages imprimables lecture cadeau lecteur vintage fleuri cocooning évasion pdf numérique">
-          <a class="boutique-product-image" href="produit-marque-pages-imprimables.html" aria-label="Découvrir les marque-pages imprimables">
-            <img src="marque-pages-imprimables-les-pages-au-soleil.png" alt="Marque-pages imprimables — Les Pages au Soleil" loading="lazy">
-          </a>
-          <div class="boutique-product-copy">
-            <p class="boutique-product-type">Papeterie numérique · PDF</p>
-            <h3>Marque-pages imprimables</h3>
-            <p class="boutique-product-description">Trois collections au choix pour accompagner les moments de lecture avec une touche douce et personnelle.</p>
-            <div class="boutique-product-footer"><span class="boutique-product-price compact-product-price">3,90 €</span><a class="boutique-product-link compact-product-button" href="produit-marque-pages-imprimables.html">Voir les collections →</a></div>
-          </div>
-        </article>
-      </div>
-      <p class="boutique-digital-note"><strong>À savoir :</strong> ces trois créations sont des fichiers numériques. Aucun produit physique n’est expédié. Le paiement sécurisé et l’accès au téléchargement sont assurés par Payhip depuis chaque fiche produit.</p>
+    <section class="lp-shop-trust" aria-label="Les garanties de la boutique">
+      <div class="lp-trust-item"><strong>Paiement sécurisé</strong><p>La commande est réglée sur Payhip, notre plateforme de paiement et de livraison numérique.</p></div>
+      <div class="lp-trust-item"><strong>Accès immédiat</strong><p>Votre fichier est disponible dès la validation de la commande, sans attendre de livraison.</p></div>
+      <div class="lp-trust-item"><strong>Créations originales</strong><p>Chaque produit est imaginé pour prolonger l’univers éditorial des Pages au Soleil.</p></div>
     </section>
 
-    <section class="boutique-journal" aria-labelledby="inspiration-title">
-      <div><p class="kicker">Avant d’acheter, s’inspirer</p><h2 id="inspiration-title">Créer son coin lecture, à son rythme.</h2></div>
-      <div class="boutique-journal-copy">
-        <p>Un refuge de lecture ne se résume pas à une liste d’objets. Nos articles proposent des repères simples pour composer une ambiance chaleureuse avec ce que vous possédez déjà et choisir moins, mais mieux.</p>
-        <div class="boutique-journal-links"><a href="articles/coin-lecture-cocooning.html">Imaginer un coin lecture →</a><a href="articles/journee-slow-living.html">Ralentir au quotidien →</a></div>
+    <section class="lp-how" aria-labelledby="how-title">
+      <div class="lp-how-inner">
+        <div><p class="lp-kicker">Comment ça marche ?</p><h2 id="how-title">Quelques clics,<br>puis du temps pour vous.</h2></div>
+        <div class="lp-steps">
+          <div class="lp-step"><span>1</span><div><h3>Choisissez votre création</h3><p>Consultez la fiche détaillée pour connaître le format, le contenu et les conseils d’impression.</p></div></div>
+          <div class="lp-step"><span>2</span><div><h3>Réglez en toute sécurité</h3><p>Le paiement est traité sur Payhip. Aucun produit physique n’est expédié.</p></div></div>
+          <div class="lp-step"><span>3</span><div><h3>Téléchargez immédiatement</h3><p>Vous recevez l’accès au fichier numérique après la commande et pouvez l’utiliser à votre rythme.</p></div></div>
+        </div>
       </div>
     </section>
 
-    <section class="boutique-coming" aria-labelledby="coming-title">
-      <span class="boutique-coming-mark" aria-hidden="true">☀</span>
-      <p class="kicker">Bientôt dans la boutique</p>
-      <h2 id="coming-title">Une sélection qui prendra son temps.</h2>
-      <p>De futures créations physiques pourront rejoindre cet espace lorsqu’elles seront réellement disponibles et pleinement cohérentes avec l’univers de la lecture, de la maison chaleureuse et du slow living. Rien n’est encore proposé à la vente ni à l’expédition.</p>
+    <section class="lp-newsletter" aria-labelledby="newsletter-title">
+      <div class="lp-newsletter-decoration" aria-hidden="true">☀</div>
+      <div><p class="lp-kicker lp-kicker-light">Le magazine</p><h2 id="newsletter-title">Avant d’acheter,<br>prenez le temps de vous inspirer.</h2><p>Des conseils gratuits pour créer un coin lecture chaleureux, choisir moins et profiter davantage.</p></div>
+      <a class="lp-button lp-button-cream" href="articles.html">Explorer les articles</a>
     </section>
   </main>
 
-  <footer class="premium-footer">
-    <div class="footer-brand"><a class="logo logo-image" href="index.html"><img alt="Les Pages au Soleil" src="assets/logo-les-pages-au-soleil.svg"></a><p>Magazine indépendant autour de la lecture, de la décoration chaleureuse et du slow living.</p></div>
-    <div class="footer-column"><h3>Explorer</h3><a href="rubrique-lecture.html">Lecture</a><a href="rubrique-decoration.html">Décoration</a><a href="rubrique-slow-living.html">Slow living</a><a href="articles.html">Tous les articles</a><a href="boutique.html">Boutique</a></div>
-    <div class="footer-column"><h3>Suivre</h3><a href="https://fr.pinterest.com/lespagesausoleil" rel="noopener" target="_blank">Pinterest</a><a href="https://www.instagram.com/lespagesausoleil/" rel="noopener" target="_blank">Instagram</a></div>
-    <div class="footer-column"><h3>Informations</h3><a href="contact.html">Contact</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></div>
-    <p class="copyright">© 2026 Les Pages au Soleil</p>
+  <footer class="lp-footer">
+    <div class="lp-footer-brand"><img src="assets/logo-les-pages-au-soleil.svg" alt="Les Pages au Soleil"><p>Créations, lectures et art de vivre pour des moments qui comptent.</p></div>
+    <div><h2>Explorer</h2><a href="boutique.html">Boutique</a><a href="articles.html">Magazine</a><a href="index.html#univers">Notre univers</a></div>
+    <div><h2>Suivre</h2><a href="https://fr.pinterest.com/lespagesausoleil" target="_blank" rel="noopener">Pinterest</a><a href="https://www.instagram.com/lespagesausoleil/" target="_blank" rel="noopener">Instagram</a></div>
+    <div><h2>Informations</h2><a href="contact.html">Contact</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></div>
+    <p class="lp-copyright">© 2026 Les Pages au Soleil</p>
   </footer>
-  <script src="script.js?v=202608261015"></script>
+  <script src="refonte.js?v=20261202"></script>
 </body>
 </html>
