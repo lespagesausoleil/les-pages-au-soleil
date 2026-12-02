@@ -82,7 +82,7 @@ footer{padding:46px 7vw;border-top:1px solid var(--line);display:grid;grid-templ
 .article-page h1{font-size:clamp(2.8rem,6vw,5.5rem)}
 .article-page .lead{font-size:1.2rem;color:var(--muted)}
 .article-page h2{font-size:2.1rem;margin-top:50px}
-.article-page .affiliate-box{margin:36px 0;padding:24px;border-radius:18px;background:var(--cream);border:1px solid var(--line)}
+.article-page .purchase-box{margin:36px 0;padding:24px;border-radius:18px;background:var(--cream);border:1px solid var(--line)}
 .simple-page{max-width:900px;margin:0 auto;padding:80px 7vw}
 @media(max-width:950px){
   .main-nav{display:none;position:absolute;top:72px;left:0;right:0;padding:22px;background:var(--paper);flex-direction:column;border-bottom:1px solid var(--line)}
@@ -545,7 +545,7 @@ footer{padding:46px 7vw;border-top:1px solid var(--line);display:grid;grid-templ
 .product-placeholder span{font-size:.75rem;text-transform:uppercase;letter-spacing:.13em;color:var(--brown)}
 .product-placeholder h3{margin-top:10px}
 .product-placeholder a{display:inline-block;margin-top:8px;font-weight:600;color:var(--brown)}
-.affiliate-note{margin-top:22px;padding:18px;background:var(--cream);border-radius:14px;font-size:.9rem}
+.editorial-note{margin-top:22px;padding:18px;background:var(--cream);border-radius:14px;font-size:.9rem}
 .related-section{padding:20px 7vw 90px;max-width:1300px;margin:auto}
 .related-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
 .related-card{display:grid;grid-template-columns:180px 1fr;gap:20px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:white}
@@ -569,7 +569,7 @@ footer{padding:46px 7vw;border-top:1px solid var(--line);display:grid;grid-templ
 .favorite-card{border:1px solid var(--line);border-radius:25px;overflow:hidden;background:white}
 .favorite-card img{width:100%;height:270px;object-fit:cover}
 .favorite-card div{padding:24px}
-.affiliate-disclosure{margin:0 7vw;padding:48px;border-radius:28px;background:var(--cream);max-width:1000px}
+.editorial-disclosure{margin:0 7vw;padding:48px;border-radius:28px;background:var(--cream);max-width:1000px}
 .home-favorites{padding:90px 7vw}
 .home-favorite-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .home-favorite-grid a{position:relative;height:360px;border-radius:25px;overflow:hidden}
@@ -1551,7 +1551,7 @@ body{
 }
 .shop-merchant{font-size:.88rem;font-weight:600;color:var(--brown)!important;margin-top:18px}
 .shop-buy{margin-top:8px;display:inline-flex}
-.affiliate-disclosure{
+.editorial-disclosure{
   margin:0 6vw 64px;
   padding-top:18px;
   border-top:1px solid var(--line);
@@ -1561,7 +1561,7 @@ body{
 }
 @media(max-width:760px){
   .shop-product-placeholder{height:210px}
-  .affiliate-disclosure{margin-left:5vw;margin-right:5vw}
+  .editorial-disclosure{margin-left:5vw;margin-right:5vw}
 }
 
 /* Boutique V8 — cartes compactes + fiches produit */
@@ -1668,20 +1668,20 @@ body{
   border-bottom:1px solid var(--line);
 }
 .product-detail-specs p{margin:7px 0}
-.affiliate-box{
+.purchase-box{
   margin:24px 0;
   padding:18px 20px;
   border-radius:16px;
   background:var(--cream);
   color:var(--deep);
 }
-.affiliate-box p{
+.purchase-box p{
   margin:6px 0 0;
   font-size:.92rem;
   line-height:1.55;
   color:var(--muted);
 }
-.product-affiliate-button{
+.product-buy-button{
   margin-top:4px;
 }
 @media(max-width:1000px){
@@ -2046,7 +2046,7 @@ body{
   font-weight:600;
 }
 
-/* Bandeau de confiance : formulation vraie pour affiliation */
+/* Bandeau de confiance : bandeau de confiance éditorial */
 .home-reassurance{
   min-height:112px;
   padding:25px 5vw;
